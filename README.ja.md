@@ -33,7 +33,7 @@ applications
 
 - ネイティブのビルドとテスト用のGHC `9.14.1` とCabal `3.16.1.0`
 - Workerビルド用のGHC WASM `wasm32-wasi` toolchain
-- Node.js 24とpnpm `12.4.1`
+- Node.js 24とpnpm `12.26.0`
 - lockされたpnpm workspaceから導入するWrangler
 - 記載したタスクを実行するための `just`
 - `just test-docker` 用のDocker
