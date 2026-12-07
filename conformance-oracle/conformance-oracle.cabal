@@ -30,6 +30,7 @@ library
     , http-types
     , servant            ==0.20.4.0
     , servant-server     >=0.21 && <0.22
+    , sop-core
     , text
     , wai
     , wai-extra
