@@ -61,13 +61,13 @@ spec = describe "typed UVerb responses" $ do
     it "selects status 204 and negotiates JSON for bare NoContent" $ do
         response <- serveWithContext (Proxy @(UVerb 'API.GET '[API.JSON] '[API.NoContent])) EmptyContext (respond API.NoContent) request context ()
         responseStatus response `shouldBe` Status 204
-        headerLookup "Content-Type" (responseHeaders response) `shouldBe` Just "application/json;charset=utf-8"
+        headerLookup "Content-Type" (responseHeaders response) `shouldBe` Just "application/json"
         bodyBytes response `shouldBe` ""
 
     it "uses WithStatus for NoContent without dropping Content-Type" $ do
         response <- serveWithContext (Proxy @(UVerb 'API.GET '[API.JSON] '[WithStatus 202 API.NoContent])) EmptyContext (respond (WithStatus @202 API.NoContent)) request context ()
         responseStatus response `shouldBe` Status 202
-        headerLookup "Content-Type" (responseHeaders response) `shouldBe` Just "application/json;charset=utf-8"
+        headerLookup "Content-Type" (responseHeaders response) `shouldBe` Just "application/json"
         bodyBytes response `shouldBe` ""
 
     it "rejects an unacceptable representation before handler effects" $ do
@@ -107,7 +107,7 @@ spec = describe "typed UVerb responses" $ do
                 request{requestMethodField = POST}
                 context
                 ()
-        headerLookupAll "Content-Type" (responseHeaders response) `shouldBe` ["application/json;charset=utf-8", "custom/type"]
+        headerLookupAll "Content-Type" (responseHeaders response) `shouldBe` ["application/json", "custom/type"]
 
     it "chooses a declared typed 201 response with Location" $ do
         response <-
