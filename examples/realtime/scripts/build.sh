@@ -22,7 +22,7 @@ WASM_BIN="$(wasm32-wasi-cabal list-bin exe:realtime-worker --project-file="${WAS
 "$(wasm32-wasi-ghc --print-libdir)/post-link.mjs" --input "${WASM_BIN}" --output "${EXAMPLE_DIR}/worker/realtime-worker-jsffi.mjs"
 cp "${WASM_BIN}" "${EXAMPLE_DIR}/worker/realtime-worker.wasm"
 wasm32-wasi-cabal build exe:realtime-fixtures --project-file="${WASM_PROJECT_FILE:-cabal-wasm.project}" --builddir="${BUILD_DIR}" -j2
-FIXTURE_BIN="$(wasm32-wasi-cabal list-bin exe:realtime-fixtures --project-file="${WASM_PROJECT_FILE:-cabal-wasm.project}" --builddir="${BUILD_DIR}")"
+FIXTURE_BIN="$(wasm32-wasi-cabal list-bin exe:realtime-fixtures --project-file="${WASM_PROJECT_FILE:-cabal-wasm.project}" --builddir="${BUILD_DIR}" | tail -n 1)"
 "$(wasm32-wasi-ghc --print-libdir)/post-link.mjs" --input "${FIXTURE_BIN}" --output "${EXAMPLE_DIR}/worker/realtime-fixtures-jsffi.mjs"
 cp "${FIXTURE_BIN}" "${EXAMPLE_DIR}/worker/realtime-fixtures.wasm"
 node "${EXAMPLE_DIR}/test/Support/build-manifest.mts" write "${SNAPSHOT}"
