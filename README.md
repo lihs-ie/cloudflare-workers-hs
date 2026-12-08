@@ -33,7 +33,7 @@ applications
 
 - GHC `9.14.1` and Cabal `3.16.1.0` for native builds and tests
 - The GHC WASM `wasm32-wasi` toolchain for Worker builds
-- Node.js 24 and pnpm `12.4.1`
+- Node.js 24 and pnpm `12.26.0`
 - Wrangler, installed by the locked pnpm workspace
 - `just` for the documented task shortcuts
 - Docker for `just test-docker`

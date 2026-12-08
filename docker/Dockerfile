@@ -16,7 +16,7 @@ RUN curl -fsSL https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta/-/raw/maste
 ENV BASH_ENV=/opt/ghc-wasm/env
 RUN echo 'source /opt/ghc-wasm/env' >> /etc/bash.bashrc
 
-RUN npm install --global --ignore-scripts --no-audit --no-fund pnpm@12.22.0
+RUN npm install --global --ignore-scripts --no-audit --no-fund pnpm@12.26.0
 
 ENV PATH="/opt/ghc-wasm/bin:${PATH}"
 
