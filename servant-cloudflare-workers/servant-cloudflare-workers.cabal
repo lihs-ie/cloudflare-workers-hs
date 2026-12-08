@@ -70,7 +70,7 @@ library
     , http-media          >=0.8       && <0.9
     , http-types          >=0.12.4    && <0.13
     , mtl                 >=2.2       && <2.4
-    , servant             ^>=0.20.3.0
+    , servant             ^>=0.20.4.0
     , sop-core            >=0.5.0.2   && <0.6
     , text                >=2.0       && <2.2
     , transformers        >=0.5       && <0.7
@@ -148,7 +148,7 @@ test-suite unit
     , http-media
     , http-types
     , mtl
-    , servant                     ^>=0.20.3.0
+    , servant                     ^>=0.20.4.0
     , servant-cloudflare-workers
     , sop-core
     , sydtest

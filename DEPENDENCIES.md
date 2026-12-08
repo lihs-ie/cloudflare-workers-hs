@@ -10,7 +10,7 @@
 | esbuild / zod / yaml | 0.28.2 / 4.6.7 / 2.9.1 |
 | c8 / TypeScript | 12.0.0 / 7.0.2 |
 | Node型 | Node 24系列に合わせ24.19.2 |
-| Node / pnpm | CI・Nix・Dockerで24.22.3 / 12.22.0を固定 |
+| Node / pnpm | CI・Nix・Dockerで24.22.3 / 12.26.0を固定 |
 | 間接依存の修正版 | Vite 8.2.4、source-map-js 1.2.2、glob 14.0.2、minimatch 11.0.1をoverride |
 | Haskell index-state | host/WASMとも2026-11-14T00:00:00Z |
 | Haskell修正版の下限 | aeson 2.2.5.1、text-iso8601 0.1.1.2、scientific 0.3.10.0、host warp 3.4.17 |
@@ -29,4 +29,4 @@ Haskellでは[HSEC-2026-0007](https://haskell.github.io/security-advisories/advi
 
 PRで依存・ツールチェーン・ワークフローの設定が変わった場合と、定期実行時に、ロック済みのnpm依存を監査します。High/Criticalの検出時と、監査結果を取得できない場合はジョブが失敗します。ローカルでも `node scripts/testing/dependency-audit.mts` を使えます。
 
-GitHub ActionsはコミットSHAで固定し、PRのジョブは読み取り権限で実行します。固定ロックでインストールし、公開後24時間の待機と個別にレビューした例外を適用します。ワークスペース内のruntimeは`prepare`でビルドします。外部Gitインストールの検証では、一時プロジェクトで検証対象のSHAにだけビルドを許可します。[Node.js 24.22.3](https://nodejs.org/en/blog/release/v24.22.3/) [pnpm 12.22.0](https://pnpm.io/blog/releases/12.22.0)
+GitHub ActionsはコミットSHAで固定し、PRのジョブは読み取り権限で実行します。固定ロックでインストールし、公開後24時間の待機と個別にレビューした例外を適用します。ワークスペース内のruntimeは`prepare`でビルドします。外部Gitインストールの検証では、一時プロジェクトで検証対象のSHAにだけビルドを許可します。[Node.js 24.22.3](https://nodejs.org/en/blog/release/v24.22.3/) [pnpm 12.26.0](https://pnpm.io/blog/releases/12.26.0)
