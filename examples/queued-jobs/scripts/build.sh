@@ -11,11 +11,11 @@ snapshot="$(mktemp)"
 trap 'rm -f "$snapshot"' EXIT
 node test/Support/build-manifest.mts capture "$snapshot"
 wasm32-wasi-cabal build exe:queued-jobs --project-file="${PROJECT_FILE}" --builddir="${BUILD_DIR}" -j2
-binary="$(wasm32-wasi-cabal list-bin exe:queued-jobs --project-file="${PROJECT_FILE}" --builddir="${BUILD_DIR}")"
+binary="$(wasm32-wasi-cabal list-bin exe:queued-jobs --project-file="${PROJECT_FILE}" --builddir="${BUILD_DIR}" | tail -n 1)"
 "$(wasm32-wasi-ghc --print-libdir)/post-link.mjs" --input "$binary" --output worker/queued-jobs-jsffi.mjs
 cp "$binary" worker/queued-jobs.wasm
 wasm32-wasi-cabal build exe:queued-jobs-fixtures --project-file="${PROJECT_FILE}" --builddir="${BUILD_DIR}" -j2
-fixture_binary="$(wasm32-wasi-cabal list-bin exe:queued-jobs-fixtures --project-file="${PROJECT_FILE}" --builddir="${BUILD_DIR}")"
+fixture_binary="$(wasm32-wasi-cabal list-bin exe:queued-jobs-fixtures --project-file="${PROJECT_FILE}" --builddir="${BUILD_DIR}" | tail -n 1)"
 "$(wasm32-wasi-ghc --print-libdir)/post-link.mjs" --input "$fixture_binary" --output worker/queued-jobs-fixtures-jsffi.mjs
 cp "$fixture_binary" worker/queued-jobs-fixtures.wasm
 node test/Support/build-manifest.mts write "$snapshot"

@@ -126,7 +126,9 @@ function runSuite(
   }
 
   const cwd = childPath(root, string(source.path));
-  const listed = execute(['cabal', 'list-bin', target, ...common], root, `list-${index}`).trim();
+  const listing = execute(['cabal', 'list-bin', target, ...common], root, `list-${index}`);
+  // Cabal can print source checkout diagnostics before the binary path.
+  const listed = listing.trimEnd().split('\n').at(-1)?.trim() ?? '';
   const binary = absolutePath(resolve(root, listed));
   if (
     !within(build, binary) ||
