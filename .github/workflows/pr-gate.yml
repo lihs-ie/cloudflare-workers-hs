@@ -60,7 +60,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - uses: haskell-actions/setup@32491538473d282b03c60123adbd44def9677079 # v2.13.0
+      - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2.13.1
         with:
           ghc-version: '9.14.1'
           cabal-version: '3.16.1.0'
@@ -95,7 +95,7 @@ jobs:
         run: cabal update
         env:
           CABAL_DIR: ${{ runner.temp }}/cabal-host
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - id: wasm-cabal-index-cache
         name: Restore WASM Cabal package index
@@ -173,7 +173,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - uses: haskell-actions/setup@32491538473d282b03c60123adbd44def9677079 # v2.13.0
+      - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2.13.1
         with:
           ghc-version: '9.14.1'
           cabal-version: '3.16.1.0'
@@ -208,7 +208,7 @@ jobs:
         run: cabal update
         env:
           CABAL_DIR: ${{ runner.temp }}/cabal-host
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - id: wasm-cabal-index-cache
         name: Restore WASM Cabal package index
@@ -269,7 +269,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - uses: haskell-actions/setup@32491538473d282b03c60123adbd44def9677079 # v2.13.0
+      - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2.13.1
         with:
           ghc-version: '9.14.1'
           cabal-version: '3.16.1.0'
@@ -304,7 +304,7 @@ jobs:
         run: cabal update
         env:
           CABAL_DIR: ${{ runner.temp }}/cabal-host
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - id: wasm-cabal-index-cache
         name: Restore WASM Cabal package index
